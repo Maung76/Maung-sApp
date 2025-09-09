@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <title>{{ title }}</title>
+</head>
+<body class="container">
+    <h1 class="display-4 text-danger">{{ title }}</h1>
+
+    <p>以下のレコード削除します。</p>
+    <table class="table">
+            <tr>
+                <th>Id</th>
+                <td>{{member.id}}</td>
+            </tr>
+            <tr>
+                <th>Name</th>
+                <td>{{member.name}}</td>
+            </tr>
+            <tr>
+                <th>Email</th>
+                <td>{{member.email}}</td>
+            </tr>
+            <tr>
+                <th>Age</th>
+                <td>{{member.age}}</td>
+            </tr>
+            <tr>
+                <th>Birthday</th>
+                <td>{{member.birthday}}</td>
+            </tr>
+        </table>
+
+    <form method="POST">
+        {% csrf_token %}
+        <input type="submit" value="削除" class="btn btn-danger">
+        <a href="/kadai3" class="btn btn-secondary"></a>
+    </form>
+    <p><a href="{% url 'index' %}">一覧</a></p>
+</body>
+</html>
